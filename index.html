@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=1920">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Концепция цифрового двойника — УМЭКО</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -649,5 +649,34 @@
   </section>
 
 </div>
+
+<script>
+  function scalePresentation() {
+    // Determine the base scale required to fit the 1920px width into current screen width
+    // with a little padding (e.g. 1950)
+    const cw = window.innerWidth;
+    if (cw < 1950) {
+      const scale = cw / 1950;
+      document.body.style.zoom = scale;
+      
+      // Fallback for Firefox (which does not support CSS zoom)
+      if (navigator.userAgent.toLowerCase().indexOf('firefox') > -1) {
+        document.body.style.transform = 'scale(' + scale + ')';
+        document.body.style.transformOrigin = 'top center';
+        // Approximate height collapse for Firefox
+        document.body.style.height = (document.documentElement.scrollHeight * scale) + 'px';
+      }
+    } else {
+      document.body.style.zoom = 1;
+      if (navigator.userAgent.toLowerCase().indexOf('firefox') > -1) {
+        document.body.style.transform = 'none';
+        document.body.style.height = 'auto';
+      }
+    }
+  }
+  window.addEventListener('resize', scalePresentation);
+  scalePresentation();
+</script>
 </body>
+
 </html>
